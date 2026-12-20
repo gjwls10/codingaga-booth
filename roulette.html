@@ -18,16 +18,13 @@
     --num: "Playfair Display","Noto Serif KR",Georgia,serif;
     --ko: "Noto Serif KR","Nanum Myeongjo",serif;
   }
-
   * {
     box-sizing: border-box;
     min-width: 0;
   }
-
   [hidden] {
     display: none!important;
   }
-
   body {
     margin: 0;
     background: radial-gradient(circle at 26% 54%,#1a4a38,#0a231a 36%,#04100c 70%,#020806) fixed;
@@ -36,12 +33,10 @@
     overflow-x: clip;
     min-height: 100vh;
   }
-
   button, input {
     font: inherit;
     color: inherit;
   }
-
   button {
     cursor: pointer;
     min-height: 44px;
@@ -51,26 +46,21 @@
     background: #06170f;
     touch-action: manipulation;
   }
-
   button:hover:enabled {
     border-color: #f2d992;
   }
-
   button:disabled {
     cursor: default;
     opacity: .45;
   }
-
   :focus-visible {
     outline: 3px solid #fff;
     outline-offset: 2px;
   }
-
   h1, h2 {
     margin: 0;
     font: 700 32px/1.15 var(--ko);
   }
-
   header {
     display: flex;
     flex-wrap: wrap;
@@ -78,7 +68,6 @@
     align-items: center;
     padding: 12px max(16px,2.5vw);
   }
-
   header h1 {
     margin-right: auto;
     background: var(--metal);
@@ -86,7 +75,6 @@
     background-clip: text;
     color: transparent;
   }
-
   main {
     display: grid;
     gap: 20px;
@@ -95,7 +83,6 @@
     margin: auto;
     overflow: clip;
   }
-
   #wheel {
     position: relative;
     pointer-events: none;
@@ -103,7 +90,6 @@
     aspect-ratio: 1;
     margin: 14% auto 0;
   }
-
   #wheel::before {
     content: "";
     position: absolute;
@@ -111,20 +97,17 @@
     border-radius: 50%;
     box-shadow: 14px 30px 60px 22px #000d;
   }
-
   #wheel svg, #wheel canvas, #rotor {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
   }
-
   #nums text {
     font: 700 37px "Playfair Display",Georgia,serif;
     font-variant-numeric: lining-nums;
     fill: #fbf1d8;
   }
-
   #wheel #hat {
     position: absolute;
     left: 48%;
@@ -132,11 +115,9 @@
     width: 48%;
     height: 38%;
   }
-
   #rotor, #ball {
     will-change: transform;
   }
-
   #badge {
     position: absolute;
     inset: 33.5%;
@@ -148,55 +129,45 @@
     font: 700 17px/1.1 var(--ko);
     box-shadow: inset 0 0 0 3px #0006,inset 0 0 0 4px #d8b25c90,0 8px 24px #000b;
   }
-
   #bn {
     font: 700 clamp(46px,6.6vw,88px)/1 var(--num);
     font-variant-numeric: lining-nums;
   }
-
   .red {
     background: radial-gradient(circle at 50% 30%,#b52230,var(--red) 75%);
   }
-
   .black {
     background: radial-gradient(circle at 50% 30%,#2a2d30,var(--black) 75%);
   }
-
   .zero {
     background: radial-gradient(circle at 50% 30%,#138a5b,var(--zero) 75%);
   }
-
   #side {
     display: grid;
     gap: 12px;
     align-content: center;
     container-type: inline-size;
   }
-
   #stats {
     display: flex;
     justify-self: start;
   }
-
   #stats span {
     font-size: 15px;
     color: #d9ceb2;
     padding: 0 26px;
     border-left: 1px solid #d8b25c70;
   }
-
   #stats span:first-child {
     padding-left: 0;
     border: 0;
   }
-
   #stats b {
     display: block;
     font: 700 36px/1.05 var(--num);
     font-variant-numeric: lining-nums tabular-nums;
     color: #f3d88f;
   }
-
   #msg {
     font: 700 20px/1.5 var(--ko);
     min-height: 30px;
@@ -212,11 +183,9 @@
     border: 2px solid var(--gold);
     box-shadow: 0 0 0 5px #3a1a0c,0 0 0 6px #a77a2c,0 16px 34px 4px #000a;
   }
-
   #board.off {
     opacity: .4;
   }
-
   #table {
     display: grid;
     gap: 2px;
@@ -225,7 +194,6 @@
     grid-template-columns: repeat(13,minmax(0,1fr));
     grid-auto-rows: clamp(46px,7.4vh,68px);
   }
-
   .cell {
     position: relative;
     border: 0;
@@ -237,47 +205,37 @@
     background: radial-gradient(circle at 50% 30%,#11694a,var(--felt) 80%);
     grid-area: var(--r)/var(--c)/span var(--rs)/span var(--cs);
   }
-
   .cell.red {
     background: radial-gradient(circle at 50% 25%,#b02331,var(--red) 80%);
   }
-
   .cell.black {
     background: radial-gradient(circle at 50% 25%,#2b2e31,var(--black) 80%);
   }
-
   .cell.zero {
     background: radial-gradient(circle at 50% 45%,#149161,var(--zero) 85%);
   }
-
   [style*="--cs:3"] {
     font: 700 20px/1.1 var(--ko);
   }
-
   .cell small {
     font: 400 14px/1 "Noto Sans KR",sans-serif;
     color: #f6dfa4;
   }
-
   .cell:hover:enabled {
     filter: brightness(1.22);
   }
-
   .cell:disabled {
     opacity: 1;
   }
-
   @media(hover:hover) {
     .cell:hover:enabled:not(:has(.chip)) {
       box-shadow: inset 0 0 0 3px #f7dc94;
     }
   }
-
   .cell.win {
     box-shadow: 0 0 0 3px #fff3cf,0 0 20px 6px #f5d27bcc;
     z-index: 2;
   }
-
   .chip {
     position: absolute;
     right: 50%;
@@ -296,21 +254,17 @@
     border: 2px solid #fff0bf;
     box-shadow: 0 0 0 1px #6d4a12,0 4px 7px #000b;
   }
-
   [style*="--cs:3"] {
     padding-right: 34px;
   }
-
   [style*="--cs:3"] .chip {
     right: 25px;
   }
-
   #table::before {
     content: "";
     grid-area: 4/1;
     background: var(--felt);
   }
-
   #begin, #spin, dialog .go, .end #close {
     border: 1px solid var(--gold);
     border-radius: 6px;
@@ -320,7 +274,6 @@
     font-weight: 700;
     box-shadow: 0 8px 20px #0008;
   }
-
   #begin {
     width: 100%;
     margin-bottom: 8px;
@@ -330,18 +283,15 @@
     letter-spacing: .25em;
     text-indent: .25em;
   }
-
   #begin:hover, #spin:hover:enabled, dialog .go:hover, .end #close:hover {
     background: linear-gradient(#2c2a25,#161513);
     color: #ffe3a0;
     border-color: #f2d992;
   }
-
   #begin:active, #spin:active:enabled {
     transform: translateY(2px);
     box-shadow: 0 3px 8px #0008;
   }
-
   #acts {
     display: flex;
     flex-wrap: wrap;
@@ -349,19 +299,16 @@
     align-items: center;
     margin-top: 4px;
   }
-
   #spin {
     flex: 1 1 180px;
     min-height: 62px;
     font-size: 28px;
     letter-spacing: .12em;
   }
-
   small {
     font-size: 14px;
     color: #d9ceb2;
   }
-
   dialog {
     border: 2px solid var(--gold);
     border-radius: 8px;
@@ -371,26 +318,21 @@
     width: min(420px,calc(100vw - 32px));
     box-shadow: 0 0 0 6px #2a1208,0 0 0 7px #a77a2c,0 30px 80px #000;
   }
-
   dialog::backdrop {
     background: #000c;
   }
-
   dialog form {
     display: grid;
     gap: 16px;
   }
-
   dialog p {
     margin: 0;
   }
-
   dialog label {
     display: grid;
     gap: 6px;
     font-weight: 700;
   }
-
   dialog input {
     height: 50px;
     border: 1px solid var(--gold);
@@ -401,35 +343,28 @@
     font-size: 20px;
     width: 100%;
   }
-
   dialog input::placeholder {
     color: #a9b5a8;
   }
-
   dialog .go {
     min-height: 54px;
     font-size: 19px;
   }
-
   #final {
     font: 700 34px/1.2 var(--ko);
   }
-
   .end {
     width: min(860px,calc(100vw - 32px));
     padding: clamp(24px,5vh,52px);
     text-align: center;
   }
-
   .end h2 {
     font-size: clamp(34px,5vw,56px);
   }
-
   .end #final {
     font-size: clamp(24px,3vw,34px);
     color: #d9ceb2;
   }
-
   .end #final strong {
     display: block;
     font: 700 clamp(100px,22vw,230px)/1.15 var(--num);
@@ -439,41 +374,33 @@
     background-clip: text;
     color: transparent;
   }
-
   .end #close {
     min-height: 62px;
     font-size: 22px;
   }
-
   @container (max-width:560px) {
     #table {
       grid-template-columns: repeat(4,minmax(0,1fr));
       grid-auto-rows: 46px;
     }
-
     .cell {
       grid-area: var(--c)/var(--v)/span var(--cs)/span var(--rs);
       font-size: 20px;
     }
-
     #stats span {
       padding: 0 16px;
     }
-
     #table::before {
       grid-area: 1/4;
     }
-
     [style*="--cs:3"] {
       padding-right: 0;
     }
-
     [style*="--cs:3"] .chip {
       right: 50%;
       bottom: 24%;
     }
   }
-
   @media(min-width:1000px) {
     main {
       grid-template-columns: minmax(0,45fr) minmax(0,55fr);
@@ -481,7 +408,6 @@
       min-height: calc(100vh - 72px);
       align-items: center;
     }
-
     #wheel {
       width: min(100%,calc(100vh - 200px));
       margin: 52px auto 0;
@@ -632,7 +558,6 @@
     return((t^t>>>14)>>>0) / 2 ** 32
     })(25);
   const rnd = (a, b) => a + rng() * (b - a);
-
   function canvas(id, x0, y0, w, h) {
     const c = $(id), k = 1.5;
     c.width = w * k;
@@ -642,18 +567,15 @@
     g.lineCap = 'round';
     return g
   }
-
   const circle = (g, r, x = 0, y = 0) => {
     g.beginPath();
     g.arc(x, y, r, 0, TAU)
   };
-
   const radial = (g, r0, r1, stops, x = 0, y = 0) => {
     const f = g.createRadialGradient(x, y, r0, x, y, r1);
     stops.forEach(([p, c]) => f.addColorStop(p, c));
     return f
   };
-
   function donut(g, r0, r1, fill) {
     g.beginPath();
     g.arc(0, 0, r1, 0, TAU);
@@ -661,7 +583,6 @@
     g.fillStyle = fill;
     g.fill()
   }
-
   // 둘레를 따라 반사가 달라지는 금속 링
   function gold(g, r, w, x = 0, y = 0) {
     const f = g.createConicGradient(-Math.PI * .75, x, y);
@@ -683,7 +604,6 @@
     g.strokeStyle = '#fff6d070';
     g.stroke();
   }
-
   // 둥글게 켠 마호가니 나뭇결
   function wood(g, r0, r1, stops, n) {
     donut(g, r0, r1, radial(g, r0, r1, stops));
@@ -702,7 +622,6 @@
     }
     g.restore();
   }
-
   function glow(g, r, a0, a1, w, color, blur) {
     g.save();
     g.filter = `blur(${blur}px)`;
@@ -713,7 +632,6 @@
     g.stroke();
     g.restore()
   }
-
   function drawBowl() {
     const g = canvas('bowl', -500, -500, 1000, 1000);
     wood(g, 448, 488, [[0, '#3a1208'], [.25, '#7c3116'], [.6, '#8f3d1c'], [1, '#2c0d05']], 900);
@@ -751,7 +669,6 @@
       g.restore();
     }
   }
-
   function drawRotor() {
     const g = canvas('rc', -500, -500, 1000, 1000);
     const tone = {red: ['#c8283a', '#a11524', '#6b0a15'], black: ['#33373b', '#15181a', '#050607'],
@@ -886,7 +803,6 @@
     $('nums').innerHTML = ORDER.map((n,
         i) => `<text transform="rotate(${i*360/37}) translate(0 -307)" text-anchor="middle">${n}</text>`).join('');
   }
-
   // 휠이 돌아도 움직이지 않는 빛과 그림자
   function drawShade() {
     const g = canvas('shade', -500, -500, 1000, 1000);
@@ -918,7 +834,6 @@
     glow(g, 404, A + Math.PI - .5, A + Math.PI + .5, 5, '#ffcda466', 4);
     glow(g, 378, A - .3, A + .3, 9, '#ffdcc055', 6);
   }
-
   const V = (r, a) => [r * Math.sin(a), -r * Math.cos(a)];
   drawBowl();
   drawRotor();
@@ -936,14 +851,12 @@
   const total = () => S.stack.reduce((s, x) => s + x[1], 0);
   const over = () => (S.rounds > 0 && S.left <= 0) || (S.bal < 1 && !S.stack.length);
   const say = t => $('msg').textContent = t;
-
   function save() {
     try {
       localStorage.setItem(KEY, JSON.stringify({sound: S.sound, rounds: S.rounds}));
       sessionStorage.setItem(KEY, JSON.stringify(S))
     } catch {}
   }
-
   function draw() {
     S.bal = whole(S.bal);
     $('bal').textContent = fmt(S.bal);
@@ -984,14 +897,12 @@
     o.start(t);
     o.stop(t + d);
   }
-
   function wake() {
     try {
       ac ??= new AudioContext();
       ac.resume().catch(() => {})
     } catch {}
   }
-
   function clearWin() {
     document.querySelectorAll('.win').forEach(e => e.classList.remove('win'));
     $('badge').hidden = true
@@ -1000,14 +911,12 @@
   // ========== 확률과 뽑기 ==========
   // 0은 5%, 나머지 1~36은 95%를 똑같이 나눠 가진다 (ORDER의 몇 번째 칸인지 돌려줌)
   const ZERO_PERCENT = 5;
-
   function randInt(n) {
     const a = new Uint32Array(1), lim = Math.floor(2 ** 32 / n) * n;
     do crypto.getRandomValues(a);
     while (a[0] >= lim);
     return a[0] % n
   }
-
   function pickSlot() {
     return randInt(1000) < ZERO_PERCENT * 10 ? 0 : 1 + randInt(36)
   }
@@ -1025,7 +934,6 @@
     say(S.bal ? '더 걸거나 돌리기를 누르세요.' : '코인을 다 걸었어요. 돌리기를 누르세요.');
     draw();
   }
-
   function spin() {
     if (spinning) return;
     if (over()) return finish();
@@ -1040,7 +948,6 @@
     say(S.stack.length ? '공이 돌고 있어요…' : '베팅 없이 돌리는 중이에요…');
     draw();
   }
-
   function settle() {
     const n = spinning.n, bet = total(), won = payout(S.stack, n);
     spinning = null;
@@ -1063,9 +970,7 @@
     draw();
     if (bet && over()) setTimeout(() => !spinning && over() && finish(), 1500);
   }
-
   let ended = false;
-
   function open(end) {
     ended = end;
     $('dlg').classList.toggle('end', end);
@@ -1078,9 +983,7 @@
     $('rounds').value = S.rounds;
     if (!$('dlg').open) $('dlg').showModal();
   }
-
   const finish = () => open(S.start > 0);
-
   // 최종 코인을 확인하고 닫으면 판 위에 다시 시작 버튼이 뜬다
   function reset() {
     S.start = S.bal = 0;
@@ -1127,7 +1030,6 @@
     const b = e.target.closest('.cell');
     if (b) place(b.dataset.b)
   };
-
   // 오른쪽 클릭: 그 칸에서 코인 1개 빼기
   $('table').oncontextmenu = e => {
     e.preventDefault();
@@ -1140,27 +1042,23 @@
     say('코인 1개를 뺐어요.');
     draw();
   };
-
   $('undo').onclick = () => {
     S.bal += S.stack.pop()[1];
     say(HELLO);
     draw()
   };
-
   $('clear').onclick = () => {
     S.bal += total();
     S.stack = [];
     say(HELLO);
     draw()
   };
-
   $('spin').onclick = spin;
   $('sound').onclick = () => {
     S.sound = !S.sound;
     wake();
     draw()
   };
-
   $('full').onclick = async() => {
     try {
       document.fullscreenElement ?
@@ -1169,7 +1067,6 @@
       say('여기서는 전체 화면이 안 돼요. F11을 눌러 보세요.')
     }
   };
-
   $('new').onclick = () => open(false);
   const closed = () => {
     if (ended) {
@@ -1177,12 +1074,10 @@
       reset()
     }
   };
-
   $('close').onclick = () => {
     $('dlg').close();
     closed()
   };
-
   $('dlg').onclose = closed;
   $('begin').onclick = () => open(false);
   $('form').onsubmit = e => {
@@ -1219,7 +1114,6 @@
     } // 돌던 중이었으면 그 결과로 마무리
     else if (S.start && over()) finish();
   }
-
   start();
 }
 </script>
@@ -1236,7 +1130,6 @@
     x: Math.random(), y: Math.random(), r: rand(1, 3), v: rand(18, 45),
     sway: rand(6, 20), p: rand(0, 6.28), o: rand(.25, .7)
   }));
-
   function resize() {
     const d = Math.min(devicePixelRatio || 1, 2);
     w = innerWidth;
@@ -1246,7 +1139,6 @@
     g.setTransform(d, 0, 0, d, 0, 0);
     g.fillStyle = '#fff';
   }
-
   function snow(now) {
     const dt = Math.min((now - last) / 1000, .05);
     last = now;
@@ -1264,7 +1156,6 @@
     }
     requestAnimationFrame(snow);
   }
-
   // 컴퓨터에서 '동작 줄이기'를 켜 둔 경우에는 눈을 내리지 않는다
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     resize();
@@ -1273,6 +1164,5 @@
   }
 }
 </script>
-
 </body>
 </html>
