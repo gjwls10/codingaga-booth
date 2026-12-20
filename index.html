@@ -20,6 +20,7 @@
            background: rgba(22,31,58,.8); border: 1.5px solid var(--c); box-shadow: 0 16px 36px rgba(0,0,0,.4);
            transition: transform .2s, box-shadow .2s; }
   a.game:hover { transform: translateY(-6px); box-shadow: 0 0 30px var(--g), 0 16px 36px rgba(0,0,0,.4); }
+  a.wide { grid-column: 1 / -1; }
   .emo { font-size: 64px; }
   .nm { font-size: 28px; font-weight: 900; margin-top: 8px; color: var(--c); }
   .ds { color: #b8c3e3; margin-top: 6px; line-height: 1.5; }
@@ -44,8 +45,13 @@
       <div class="ds">연애운 · 학업운 · 금전운<br>카드 78장 중 3장을 뽑아 보세요</div>
       <span class="go">시작하기 →</span>
     </a>
+    <a class="game wide" href="roulette.html" style="--c:#4fd19a;--g:rgba(79,209,154,.35)">
+      <div class="emo">🎡</div><div class="nm">룰렛</div>
+      <div class="ds">가상 코인을 걸고 휠을 돌려<br>공이 멈출 칸을 맞혀 보세요</div>
+      <span class="go">시작하기 →</span>
+    </a>
   </div>
-  <a class="all" href="booth.html">🗂️ 두 게임을 탭으로 함께 열기</a>
+  <a class="all" href="booth.html">🗂️ 투자 · 타로를 탭으로 함께 열기</a>
 </main>
 </body>
 </html>
