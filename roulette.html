@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>학교 부스 룰렛</title>
 <meta name="claude:search" content="유럽식 룰렛 게임 페이지. 가상 코인을 베팅판에 올리고 휠을 돌리면 공이 굴러가다 37칸 중 하나에 떨어진다. 손님마다 시작 코인과 판 수를 정할 수 있는 부스용 카지노 게임. 초록 펠트와 나무 휠 모양. Roulette wheel, casino game.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&family=Playfair+Display:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
   :root {
     color-scheme: dark;
@@ -15,8 +15,8 @@
     --gold: #d8b25c;
     --gold2: #8f6a24;
     --metal: linear-gradient(160deg,#fbeab8,#d8b25c 38%,#a77a2c 62%,#ecd08a);
-    --num: "Playfair Display","Noto Serif KR",Georgia,serif;
-    --ko: "Noto Serif KR","Nanum Myeongjo",serif;
+    --num: "Noto Sans KR",sans-serif;
+    --ko: "Noto Sans KR",sans-serif;
   }
   * {
     box-sizing: border-box;
@@ -104,7 +104,7 @@
     height: 100%;
   }
   #nums text {
-    font: 700 37px "Playfair Display",Georgia,serif;
+    font: 700 37px var(--num);
     font-variant-numeric: lining-nums;
     fill: #fbf1d8;
   }
